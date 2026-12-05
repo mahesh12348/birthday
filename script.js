@@ -3,16 +3,16 @@
 
   // Add photos here with a local path, descriptive alt text, and a caption.
   const photos = [
-    { src: "images/srishti.jpg", alt: "Srishti smiling in a colorful traditional outfit", caption: "A celebration in color" },
-    { src: "images/srishti2.jpg", alt: "Srishti smiling in a beautiful rose-pink sari", caption: "All dressed in joy" },
-    { src: "images/srishti3.jpg", alt: "A sweet childhood portrait of Srishti", caption: "The sweetest beginnings" },
-    { src: "images/srishti4.jpg", alt: "Srishti dressed up as a little girl", caption: "Little star, big dreams" },
-    { src: "images/srishti5.jpg", alt: "Young Srishti with a bright, happy smile", caption: "That beautiful smile" },
-    { src: "images/srishti-story.jpeg", alt: "Srishti smiling beside her birthday cake", caption: "A birthday wish come true" },
-    { src: "images/srishti-snapshot-06.jpeg", alt: "Srishti smiling in a festive magenta outfit", caption: "A little joy in magenta" },
-    { src: "images/srishti-snapshot-07.jpeg", alt: "Srishti dressed in an elegant pale green outfit", caption: "Grace wrapped in green" },
-    { src: "images/srishti-snapshot-08.jpeg", alt: "Srishti smiling in the sunshine", caption: "Sunshine, laughter, and you" },
-    { src: "images/srishti-snapshot-09.jpeg", alt: "A childhood portrait of Srishti in a red outfit", caption: "Our tiny star, always" }
+    { src: "./srishti.jpg", alt: "Srishti smiling in a colorful traditional outfit", caption: "A celebration in color" },
+    { src: "./srishti2.jpg", alt: "Srishti smiling in a beautiful rose-pink sari", caption: "All dressed in joy" },
+    { src: "./srishti3.jpg", alt: "A sweet childhood portrait of Srishti", caption: "The sweetest beginnings" },
+    { src: "./srishti4.jpg", alt: "Srishti dressed up as a little girl", caption: "Little star, big dreams" },
+    { src: "./srishti5.jpg", alt: "Young Srishti with a bright, happy smile", caption: "That beautiful smile" },
+    { src: "./srishti-story.jpeg", alt: "Srishti smiling beside her birthday cake", caption: "A birthday wish come true" },
+    { src: "./srishti-snapshot-06.jpeg", alt: "Srishti smiling in a festive magenta outfit", caption: "A little joy in magenta" },
+    { src: "./srishti-snapshot-07.jpeg", alt: "Srishti dressed in an elegant pale green outfit", caption: "Grace wrapped in green" },
+    { src: "./srishti-snapshot-08.jpeg", alt: "Srishti smiling in the sunshine", caption: "Sunshine, laughter, and you" },
+    { src: "./srishti-snapshot-09.jpeg", alt: "A childhood portrait of Srishti in a red outfit", caption: "Our tiny star, always" }
   ];
   const gallery = document.querySelector(".gallery");
   photos.forEach((photo, index) => {
