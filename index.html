@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#100d0d">
+    <meta name="description" content="A little birthday magic,  for Srishti.">
+    <title>For Srishti,  | Happy Birthday</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Great+Vibes&family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body class="journey-locked">
+    <div class="loader" id="loader" aria-label="Loading your birthday surprise">
+      <div class="loader__stars" aria-hidden="true">✦ &nbsp; · &nbsp; ✧</div>
+      <p class="eyebrow">A little magic is on its way</p>
+      <p class="loader__title">A Special Surprise<br>For Srishti</p>
+      <span class="loader__rule" aria-hidden="true"></span>
+    </div>
+
+    <section class="welcome-screen" id="welcome-screen" role="dialog" aria-modal="true" aria-labelledby="welcome-title">
+      <div class="welcome-screen__sparkles" aria-hidden="true">
+        <span>♡</span><span>✦</span><span>✧</span><span>♡</span><span>✦</span><span>♡</span>
+      </div>
+      <div class="welcome-screen__card">
+        <p class="eyebrow">A little note, just for you</p>
+        <h1 id="welcome-title">Ready for a little birthday magic,<br><span class="welcome-screen__name">Srishti?</span> <span class="welcome-screen__heart" aria-hidden="true">❤️</span></h1>
+        <p class="welcome-screen__subtitle">I've created something special, just for you.</p>
+        <button class="button button--gold welcome-screen__button" id="welcome-start" type="button">START THE SURPRISE <span aria-hidden="true">✨</span></button>
+      </div>
+    </section>
+
+    <section class="code-gate" id="code-gate" aria-labelledby="code-gate-title" hidden>
+      <form class="code-gate__card" id="birthday-code-form" data-birthday-code="SRISHTI20">
+        <p class="eyebrow">A little surprise, just for you</p>
+        <h1 id="code-gate-title">The celebration<br>starts with a <em>secret.</em></h1>
+        <label for="birthday-code">Enter your birthday code</label>
+        <input id="birthday-code" name="birthday-code" type="password" autocomplete="off" required>
+        <button class="button button--gold" type="submit">Unlock your birthday <span aria-hidden="true">↗</span></button>
+        <p class="code-gate__error" id="birthday-code-error" role="alert" hidden>That code doesn’t look quite right. Try again, lovely.</p>
+      </form>
+    </section>
+
+    <canvas class="ambience" id="ambience" aria-hidden="true"></canvas>
+
+    <header class="site-header">
+      <a class="wordmark" href="#home" aria-label="For Srishti, home">for <span>S.</span></a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="#memories">Memories</a>
+        <a href="#letter">A letter</a>
+        <a href="#wish">Make a wish</a>
+      </nav>
+      <a class="header-note" href="#surprise">A day all about you <span aria-hidden="true">↗</span></a>
+    </header>
+
+    <div class="journey-progress" id="journey-progress" aria-label="Birthday journey progress">
+      <p class="journey-progress__label" id="journey-progress-label" aria-live="polite"></p>
+      <div class="journey-progress__track" aria-hidden="true"><span id="journey-progress-bar"></span></div>
+    </div>
+
+    <main>
+      <section class="hero section-shell" id="home">
+        <div class="hero__copy reveal">
+          <p class="eyebrow"><span class="eyebrow__line"></span> A celebration of you <span class="eyebrow__line"></span></p>
+          <h1>Happy birthday,<br><em>Srishti.</em></h1>
+          <p class="hero__intro">Today the world gets a little brighter—because it gets to celebrate you.</p>
+          <a class="button button--gold" href="#birthday-balloons">Open your surprise <span aria-hidden="true">↘</span></a>
+        </div>
+        <div class="hero__portrait reveal">
+          <div class="portrait-frame">
+            <img src="images/srishti.jpg" alt="Srishti in a colorful traditional outfit" fetchpriority="high">
+            <span class="portrait-frame__corner portrait-frame__corner--tl" aria-hidden="true"></span>
+            <span class="portrait-frame__corner portrait-frame__corner--br" aria-hidden="true"></span>
+          </div>
+          <span class="hero__caption">A beautiful soul, then and always <span aria-hidden="true">✦</span></span>
+        </div>
+        <span class="hero__side-note" aria-hidden="true">A birthday made just for you · 01</span>
+        <a class="scroll-cue" href="#birthday-balloons"><span></span> Scroll to the magic</a>
+      </section>
+
+      <section class="birthday-balloons section-shell section-space" id="birthday-balloons" aria-labelledby="balloons-title">
+        <div class="section-heading">
+          <p class="eyebrow">A little extra birthday magic</p>
+          <h2 id="balloons-title">Twenty looks <em>beautiful on you.</em></h2>
+          <p>Pop every balloon to open your next surprise.</p>
+        </div>
+        <p class="balloon-counter" id="balloon-counter" role="status" aria-live="polite">0/20 balloons popped</p>
+        <div class="balloon-grid" aria-label="20 birthday balloons">
+          <button class="balloon" type="button" aria-label="Pop balloon 1"><span class="balloon__shape"></span><span class="balloon__string"></span></button>
+          <button class="balloon" type="button" aria-label="Pop balloon 2"><span class="balloon__shape"></span><span class="balloon__string"></span></button>
+          <button class="balloon" type="button" aria-label="Pop balloon 3"><span class="balloon__shape"></span><span class="balloon__string"></span></button>
+          <button class="balloon" type="button" aria-label="Pop balloon 4"><span class="balloon__shape"></span><span class="balloon__string"></span></button>
+          <button class="balloon" type="button" aria-label="Pop balloon 5"><span class="balloon__shape"></span><span class="balloon__string"></span></button>
+          <button class="balloon" type="button" aria-label="Pop balloon 6"><span class="balloon__shape"></span><span class="balloon__string"></span></button>
+          <button class="balloon" type="button" aria-label="Pop balloon 7"><span class="balloon__shape"></span><span class="balloon__string"></span></button>
+          <button class="balloon" type="button" aria-label="Pop balloon 8"><span class="balloon__shape"></span><span class="balloon__string"></span></button>
+          <button class="balloon" type="button" aria-label="Pop balloon 9"><span class="balloon__shape"></span><span class="balloon__string"></span></button>
+          <button class="balloon" type="button" aria-label="Pop balloon 10"><span class="balloon__shape"></span><span class="balloon__string"></span></button>
+          <button class="balloon" type="button" aria-label="Pop balloon 11"><span class="balloon__shape"></span><span class="balloon__string"></span></button>
+          <button class="balloon" type="button" aria-label="Pop balloon 12"><span class="balloon__shape"></span><span class="balloon__string"></span></button>
+          <button class="balloon" type="button" aria-label="Pop balloon 13"><span class="balloon__shape"></span><span class="balloon__string"></span></button>
+          <button class="balloon" type="button" aria-label="Pop balloon 14"><span class="balloon__shape"></span><span class="balloon__string"></span></button>
+          <button class="balloon" type="button" aria-label="Pop balloon 15"><span class="balloon__shape"></span><span class="balloon__string"></span></button>
+          <button class="balloon" type="button" aria-label="Pop balloon 16"><span class="balloon__shape"></span><span class="balloon__string"></span></button>
+          <button class="balloon" type="button" aria-label="Pop balloon 17"><span class="balloon__shape"></span><span class="balloon__string"></span></button>
+          <button class="balloon" type="button" aria-label="Pop balloon 18"><span class="balloon__shape"></span><span class="balloon__string"></span></button>
+          <button class="balloon" type="button" aria-label="Pop balloon 19"><span class="balloon__shape"></span><span class="balloon__string"></span></button>
+          <button class="balloon" type="button" aria-label="Pop balloon 20"><span class="balloon__shape"></span><span class="balloon__string"></span></button>
+        </div>
+      </section>
+
+      <section class="surprise section-shell section-space" id="surprise">
+        <div class="section-heading reveal">
+          <p class="eyebrow">Made with love, just for you</p>
+          <h2>One little <em>surprise.</em></h2>
+          <p>Because someone as special as you deserves more than just a wish.</p>
+        </div>
+        <div class="gift-wrap reveal">
+          <div class="gift-box" id="gift-box" aria-hidden="true">
+            <div class="gift-box__lid"></div>
+            <div class="gift-box__body"><span class="gift-box__ribbon"></span></div>
+            <div class="gift-box__bow"><i></i><i></i></div>
+            <span class="gift-box__glow"></span>
+          </div>
+          <button class="button button--outline" id="gift-button" type="button" aria-expanded="false" aria-controls="gift-message">Unwrap your little gift <span aria-hidden="true">✦</span></button>
+          <div class="gift-message" id="gift-message" hidden>
+            <p class="eyebrow">A little piece of your story</p>
+            <img src="images/srishti-story.jpeg" alt="Srishti smiling beside her birthday cake" loading="lazy">
+            <h3>For the one who makes every moment brighter.</h3>
+            <p>May your next trip around the sun bring you the kind of joy you so freely give to everyone around you. You deserve all of it, and more.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="memories section-shell section-space" id="memories">
+        <div class="section-heading section-heading--row reveal">
+          <div>
+            <p class="eyebrow">Little moments, forever</p>
+            <h2 class="gallery-title">Srishti's Snapshots</h2>
+          </div>
+          <p>Every chapter has its own kind of magic. Here’s to all the lovely moments that make you, you.</p>
+        </div>
+        <div class="gallery-atmosphere" aria-hidden="true">
+          <span>♡</span><span>✦</span><span>🦋</span><span>✿</span><span>✧</span><span>♡</span>
+        </div>
+        <div class="gallery" aria-label="Photo memories of Srishti">
+        </div>
+        <p class="gallery-hint">Tap any photo to see it up close <span aria-hidden="true">↗</span></p>
+        <p class="gallery-finale">Every picture holds a memory, and every memory reminds me how special you are. ❤️</p>
+      </section>
+
+      <section class="letter-section section-shell section-space" id="letter">
+        <div class="section-heading reveal">
+          <p class="eyebrow">A note from the heart</p>
+          <h2>For you, with <em>all my love.</em></h2>
+          <p>Some things are too special to fit inside a birthday card.</p>
+        </div>
+        <div class="letter-wrap reveal">
+          <button class="envelope" id="letter-button" type="button" aria-expanded="false" aria-controls="letter-content">
+            <span class="envelope__paper">
+              <span class="envelope__seal" aria-hidden="true">S</span>
+            </span>
+            <span class="envelope__flap"></span>
+            <span class="envelope__front">A letter for you <span aria-hidden="true">♡</span></span>
+          </button>
+          <article class="letter-content" id="letter-content" hidden>
+            <p class="eyebrow">My dearest Srishti,</p>
+            <p>There are people who make a room feel warmer just by walking into it. You are one of those people. Your kindness, your laughter, and the way you make the ordinary feel a little more beautiful mean more than words can say.</p>
+            <p>I hope this new year of your life brings you gentle mornings, belly laughs, dreams that come true, and countless reasons to feel proud of the person you are becoming.</p>
+            <p>Thank you for being wonderfully, perfectly you. You deserve to feel celebrated today and every day.</p>
+            <p class="letter-content__signoff">, <span aria-hidden="true">♡</span></p>
+          </article>
+        </div>
+      </section>
+
+      <section class="music-section section-shell reveal" id="music" aria-labelledby="music-title">
+        <div class="music-card">
+          <div class="music-card__ornament" aria-hidden="true">♫</div>
+          <div class="music-card__copy">
+            <p class="eyebrow">A little soundtrack for your day</p>
+            <h2 id="music-title">Let the moment <em>linger.</em></h2>
+            <p id="music-status" class="music-status" aria-live="polite">Press play when you’re ready. Sound begins only when you choose.</p>
+          </div>
+          <div class="music-card__controls">
+            <button class="music-play" id="music-toggle" type="button" aria-label="Play birthday music" aria-pressed="false">
+              <span class="music-play__icon" aria-hidden="true">▶</span>
+            </button>
+            <div class="music-equalizer" id="music-equalizer" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+            <label class="volume-control" for="music-volume"><span>Volume</span><input id="music-volume" type="range" min="0" max="1" step="0.05" value="0.65"></label>
+            <button class="music-mute" id="music-mute" type="button" aria-label="Mute music" aria-pressed="false">Mute</button>
+          </div>
+          <div class="youtube-player" id="youtube-player" aria-hidden="true"></div>
+          <audio id="local-music" data-local-src="music.mp3" preload="none" loop></audio>
+          <a class="music-link" href="https://youtu.be/57jZJ2QpKRg" target="_blank" rel="noopener noreferrer">Open the featured birthday soundtrack <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+
+      <section class="cake-section section-shell section-space" id="wish">
+        <div class="section-heading reveal">
+          <p class="eyebrow">Make a wish, lovely</p>
+          <h2>A little cake. A <em>big wish.</em></h2>
+          <p>Take a breath, close your eyes, and wish for something wonderful.</p>
+        </div>
+        <div class="cake-scene reveal" aria-label="A birthday cake with glowing candles">
+          <div class="cake-candles" aria-hidden="true">
+            <span class="candle"><i class="flame"></i></span>
+            <span class="candle candle--center"><i class="flame"></i></span>
+            <span class="candle"><i class="flame"></i></span>
+          </div>
+          <div class="cake-tier cake-tier--top"><span class="icing-drip"></span><i>✦</i><i>·</i><i>✧</i></div>
+          <div class="cake-tier cake-tier--middle"><span class="icing-drip"></span><i>·</i><i>✦</i><i>·</i><i>✧</i><i>·</i></div>
+          <div class="cake-tier cake-tier--bottom"><i>✧</i><i>·</i><i>✦</i><i>·</i><i>✧</i><i>·</i><i>✦</i></div>
+          <div class="cake-plate"></div>
+        </div>
+        <button class="button button--gold wish-button reveal" id="wish-button" type="button">Make a wish <span aria-hidden="true">✦</span></button>
+        <p class="wish-message" id="wish-message" role="status" hidden>May all your dreams come true, Srishti!</p>
+      </section>
+
+      <section class="finale section-shell" id="finale">
+        <div class="finale__stars" aria-hidden="true">✦ &nbsp; · &nbsp; ✧</div>
+        <p class="eyebrow reveal">And before the night is through…</p>
+        <p class="finale__quote reveal">Some people make life more beautiful<br>just by being in it.</p>
+        <p class="finale__promise reveal">Keep Smiling.<br>Keep Shining.<br>Keep Being You.</p>
+        <h2 class="finale__title reveal" aria-label="HAPPY BIRTHDAY SRISHTI ❤️">Happy birthday,<br><em>Srishti</em> ❤️</h2>
+        <button class="button button--outline finale__button reveal" id="finale-button" type="button">One more little celebration <span aria-hidden="true">✦</span></button>
+        <p class="finale__signoff">Made for celebrating your special day .</p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="wordmark" href="#home">for <span>S.</span></a>
+      <p>A little reminder of how loved you are.</p>
+      <a href="#home" aria-label="Back to top">Back to the beginning ↑</a>
+    </footer>
+
+    <dialog class="lightbox" id="lightbox" aria-label="Photo viewer">
+      <button class="lightbox__close" type="button" aria-label="Close photo viewer">×</button>
+      <button class="lightbox__previous" type="button" aria-label="Previous photo">‹</button>
+      <figure>
+        <img id="lightbox-image" alt="">
+        <figcaption id="lightbox-caption"></figcaption>
+      </figure>
+      <button class="lightbox__next" type="button" aria-label="Next photo">›</button>
+    </dialog>
+  </body>
+</html>
